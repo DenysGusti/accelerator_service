@@ -5,8 +5,6 @@ volumes:
     external: false
   registry_data:
     external: false
-  remark42_data:
-    external: false
   neo4j_data:
     external: false
   neo4j_logs:
