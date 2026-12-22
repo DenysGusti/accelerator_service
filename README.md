@@ -191,7 +191,7 @@ Aside from the self-explanatory settings...
    obtain as follows:
 
 ```
-head </dev/random -c32 | base64
+head </dev/random -c32 | base64 | tr '+/' '-_'
 ```
 
 This key encrypts secrets required by jobs.
@@ -200,8 +200,11 @@ This key encrypts secrets required by jobs.
    obtain as follows:
 
 ```
-head </dev/random -c32 | base64
+head </dev/random -c32 | base64 | tr '+/' '-_'
 ```
+
+`cryptography` 51 and newer reject these two keys if they contain `+` or `/`. In an existing key, replace `+` with `-`
+and `/` with `_`; it stays the same key, so nothing has to be re-encrypted.
 
 This key encrypts bucket credentials.
 
